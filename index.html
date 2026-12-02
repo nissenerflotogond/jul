@@ -303,7 +303,7 @@ const KAEBE = "data:image/webp;base64,UklGRs4TAABXRUJQVlA4WAoAAAAQAAAAZwEAgAEAQU
 const BREV = [
   "Kære {NAVN}.",
   "Du er blevet udvalgt.",
-  "I december er jeg din nisse.",
+  "Frem til den 18. december er jeg din nisse.",
   "Jeg ved, hvor du sidder.",
   "Jeg ved, hvordan du drikker din kaffe.",
   "Jeg ved, at du tror, Herning ligger på Fyn.",
@@ -589,7 +589,7 @@ async function typeLetter() {
   linesEl.innerHTML = ""; sdEl.textContent = ""; againBtn.style.display = "none";
   // Tilfældige "hints": 6-8 navne understreges, nye hver gang brevet vises
   const antal = 6 + Math.floor(Math.random() * 3);
-  const hints = new Set(NAVNELISTE.slice().sort(() => Math.random() - .5).slice(0, antal));
+  const hints = new Set(NAVNELISTE.filter(n => n !== "Christian Bendixen").sort(() => Math.random() - .5).slice(0, antal));
   const listeSeg = [];
   NAVNELISTE.forEach((n, k) => {
     if (k > 0) listeSeg.push({ t: k === NAVNELISTE.length - 1 ? " eller " : ", " });
